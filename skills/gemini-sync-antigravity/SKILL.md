@@ -1,4 +1,4 @@
-﻿---
+---
 name: gemini-sync-antigravity
 description: Skill de infraestrutura e automacao local. Quando acionada no projeto, prepara o .env (gerando token se necessario), sobe o servidor MCP e abre o tunel Tailscale Funnel de forma idempotente.
 category: Ferramentas
@@ -9,7 +9,7 @@ category: Ferramentas
 Esta e a skill principal do projeto (o **Motor**). Ao ser acionada, ela deve orquestrar a subida do ambiente local sem duplicar processos ou portas.
 
 ## O que fazer ao rodar esta skill
-1. **Verificar/Gerar `.env`:** Confira se existe `.env` na pasta. Se nao existir, crie a partir do `.env.example` e gere automaticamente um `MCP_API_TOKEN` forte caso esteja vazio, mantendo `MCP_CLIENT_ID=gemini-mcp-client` e apontando `MCP_PROJECT_PATH` para a pasta do projeto se necessario.
+1. **Verificar/Gerar `.env`:** Confira se existe `.env` na pasta. Se nao existir, crie a partir do `.env.example` e gere automaticamente um `MCP_API_TOKEN` forte caso esteja vazio, mantendo `MCP_CLIENT_ID=gemini-mcp-client` e apontando `MCP_PROJECT_DIR` para a pasta do projeto se necessario.
 2. **Idempotencia de Processos e Tunel:** Verifique se o servidor MCP ja esta escutando na porta `8000` e se o `tailscale funnel` ja esta ativo para a porta `8000`.
    - Se ja estiverem ativos, mantenha-os sem duplicar.
    - Se nao estiverem ativos, inicie o tunel (`tailscale funnel 8000`) e suba o servidor (`python server.py` ou via `start.ps1` / `start.sh`).
