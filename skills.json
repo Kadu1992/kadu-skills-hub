@@ -1,44 +1,50 @@
 ﻿[
     {
+        "branch":  "main",
+        "description":  "Tutor de estudos baseado em evidencias sincronizado com aulas em video do YouTube e portal de cursos.",
         "id":  "ai-tutor-video",
-        "repo":  "Kadu1992/ai-tutor-video",
-        "branch":  "main",
-        "description":  "Tutor de estudos baseado em evidÃªncias sincronizado com aulas em vÃ­deo do YouTube e portal de cursos."
+        "repo":  "Kadu1992/ai-tutor-video"
     },
     {
+        "branch":  "main",
+        "description":  "Diagramas e apresentacoes interativas de arquitetura HTML/SVG com ponteiro laser, modo foco de fala e 6 presets corporativos.",
         "id":  "archify-presenter",
-        "repo":  "Kadu1992/archify-presenter",
-        "branch":  "main",
-        "description":  "Diagramas e apresentaÃ§Ãµes interativas de arquitetura HTML/SVG com ponteiro laser, modo foco de fala e 6 presets corporativos."
+        "repo":  "Kadu1992/archify-presenter"
     },
     {
+        "branch":  "main",
+        "description":  "Conversao inteligente de anotacoes e duvidas brutas (questions.md) em Markdown estruturado por temas e respostas tecnicas com prioridades.",
         "id":  "questions-and-learning",
-        "repo":  "Kadu1992/questions-and-learning",
-        "branch":  "main",
-        "description":  "ConversÃ£o inteligente de anotaÃ§Ãµes e dÃºvidas brutas (questions.md) em Markdown estruturado por temas e respostas tÃ©cnicas com prioridades."
+        "repo":  "Kadu1992/questions-and-learning"
     },
     {
+        "branch":  "main",
+        "description":  "Persistencia global de contexto entre sessoes de chat com current_context.md e snapshots historicos imutaveis ISO 8601.",
         "id":  "chat-context",
-        "repo":  "Kadu1992/chat-context",
-        "branch":  "main",
-        "description":  "PersistÃªncia global de contexto entre sessÃµes de chat com current_context.md e snapshots histÃ³ricos imutÃ¡veis ISO 8601."
+        "repo":  "Kadu1992/chat-context"
     },
     {
+        "branch":  "main",
+        "description":  "Proxy local OAuth e hub universal de LLMs (Gemini, Claude, Codex, GPT, OpenCode, DeepSeek, Qwen...) com pool flexivel de contas, contexto de 1M tokens e monitor CodeNotch no Windows.",
         "id":  "universal-llm-proxy",
-        "repo":  "Kadu1992/universal-llm-proxy",
-        "branch":  "main",
-        "description":  "Proxy local OAuth e hub universal de IA (Gemini, Claude, Codex, GPT, OpenCode, DeepSeek, Qwen...) com pool flexÃ­vel de contas (quantas desejar: 2, 4, 10, 20+ contas em rodÃ­zio...), contexto de 1M tokens e monitor CodeNotch no Windows para qualquer IDE (Cursor, ZCode, Windsurf, VS Code, Aider...)."
+        "repo":  "Kadu1992/universal-llm-proxy"
     },
     {
+        "branch":  "main",
+        "description":  "Framework autonomo de Spec-Driven Development: PRD/FRD (4 pilares), UI Stitch nativo, feedback loop de UAT com rastreabilidade estrita e validacao deterministica.",
         "id":  "k-sdd",
-        "repo":  "Kadu1992/k-sdd",
-        "branch":  "main",
-        "description":  "Framework autÃ´nomo de Spec-Driven Development: PRD/FRD (4 pilares), UI Stitch nativo, feedback loop de UAT com rastreabilidade estrita e validaÃ§Ã£o determinÃ­stica."
+        "repo":  "Kadu1992/k-sdd"
     },
     {
         "branch":  "main",
-        "description":  "Conecta qualquer projeto local ao Gemini Web via FastMCP + OAuth 2.0 + Tailscale Funnel.",
+        "description":  "Skill principal do projeto (Motor): configura .env/token, sobe o servidor MCP e abre o tunel Tailscale Funnel de forma idempotente.",
         "id":  "gemini-sync-antigravity",
         "repo":  "Kadu1992/gemini-sync-antigravity"
+    },
+    {
+        "branch":  "main",
+        "description":  "Skill complementar para o Gemini Web (Cerebro): mapeia a estrutura local e le regras (AGENTS.md, .cursorrules, .specs/) antes de modificar arquivos.",
+        "id":  "projetos-locais-mcp",
+        "repo":  "Kadu1992/kadu-skills-hub"
     }
 ]
