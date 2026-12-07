@@ -25,7 +25,7 @@ def carregar_catalogo(caminho_json: Path) -> list[dict]:
         print(f"Erro: Arquivo de catalogo nao encontrado em {caminho_json}")
         sys.exit(1)
 
-    with open(caminho_json, "r", encoding="utf-8") as f:
+    with open(caminho_json, "r", encoding="utf-8-sig") as f:
         return json.load(f)
 
 
@@ -43,6 +43,10 @@ def sincronizar_skill(skill: dict, pasta_destino_base: Path):
     url_repo = f"https://github.com/{repo}.git"
 
     print(f"\n--- Sincronizando: {skill_id} ({repo} @ {branch}) ---")
+
+    if repo.strip().lower() == "kadu1992/kadu-skills-hub":
+        print(f"Pulando {skill_id}: skill hospedada diretamente no proprio hub ({repo}).")
+        return True
 
     pasta_final_skill = pasta_destino_base / skill_id
 
