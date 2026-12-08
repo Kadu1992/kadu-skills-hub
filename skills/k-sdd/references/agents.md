@@ -1,39 +1,42 @@
-# Guia: Tríade de Agentes de Homologação k-sdd (Multi-Harness)
+# Guia: Quarteto de Agentes k-sdd (Multi-Harness)
 
-> **Objetivo:** Estabelecer a governança de papéis, a regra de ouro do pool de operários com afinidade de contexto (*Sticky Threading*) e a arquitetura agnóstica para instanciação dos 3 agentes em qualquer ambiente ou harness de IA.
+> **Objetivo:** Estabelecer a governança dos 4 papéis do `k-sdd` (**Maestro**, **Triagem**, **Orquestrador** e **Operário**), a regra de ouro do pool de operários com afinidade de contexto (*Sticky Threading*) e a arquitetura agnóstica para instanciação dos agentes em qualquer ambiente ou harness de IA.
 
 ---
 
 ## 1. Princípio Arquitetural: Separação Estrita de Responsabilidades
 
-Para eliminar conflitos no Git e impedir sobreposição de arquivos durante a homologação humana, o `k-sdd` isola o trabalho em 3 papéis autônomos:
+Para eliminar conflitos no Git e impedir sobreposição de arquivos desde a concepção até a homologação humana, o `k-sdd` isola o trabalho em **4 papéis autônomos**:
 
 ```
 [ Usuário / Humano ]
        │
-       ▼ (Relatos de Erros)
-┌──────────────┐
-│   TRIAGEM    │ ──► Registra no [ .specs/qa-uats.md ] ──► Status 🔴 reprovada
-└──────────────┘
-                               │
-                               ▼ (Notificação / Leitura do Painel)
-                      ┌──────────────────┐
-                      │   ORQUESTRADOR   │ ──► Atualiza para 🟡 corrigindo
-                      └──────────────────┘     Gerencia Pool & Reconcilia Specs
-                               │
-                               ▼ (Despacho Cirúrgico por Arquivo)
-                      ┌──────────────────┐
-                      │   OPERÁRIO(S)   │ ──► Corrige Código, Valida no Browser
-                      └──────────────────┘     Atualiza para 🟢 corrigida
-                               │
-                               ▼ (Reteste Humano)
-                      [ Usuário Aprova ✅ ] ──► Movido para Arquivo (Concluído)
+       ▼ (1. Concepção, PRD, FRD, Spec, Tasks, Build & Verifier)
+┌──────────────────────────────────────────────────────────────┐
+│                 MAESTRO (Agente Principal)                   │
+└──────────────────────────────────────────────────────────────┘
+       │
+       ▼ (2. Feature pronta com validation.md PASS ➔ Abre UAT)
+       ├──────────────────────────┐
+       ▼ (Vários relatos rápidos) ▼ (Ou direto quando livre)
+┌──────────────┐         ┌──────────────────┐
+│   TRIAGEM    │ ──────► │   ORQUESTRADOR   │ ──► Atualiza para 🟡 corrigindo
+└──────────────┘         └──────────────────┘     Gerencia Pool & Reconcilia Specs
+  Registra 🔴 no                  │
+  .specs/qa-uats.md               ▼ (Despacho Cirúrgico por Arquivo)
+                         ┌──────────────────┐
+                         │   OPERÁRIO(S)    │ ──► Corrige Código, Valida no Browser
+                         └──────────────────┘     Atualiza para 🟢 corrigida
+                                  │
+                                  ▼ (Reteste Humano)
+                         [ Usuário Aprova ✅ ] ──► Fecha UAT & Retorna ao MAESTRO
 ```
 
 | Agente | Arquivo de Prompt | Responsabilidade Principal | O que NUNCA Faz |
 | :--- | :--- | :--- | :--- |
-| **Triagem** | [`agents/triagem.md`](../agents/triagem.md) | Receber relatos de teste do usuário em menos de 3s e cadastrar como `🔴 reprovada` em `.specs/qa-uats.md`. | Nunca toca no código nem em arquivos `.specs/**`. |
-| **Orquestrador** | [`agents/orquestrador.md`](../agents/orquestrador.md) | Coordenar o pool de operários, despachar tasks atômicas e ser o **único escriba oficial** dos documentos vivos k-sdd (`feedback.md`, `spec.md`, `frd.md`, etc.). | Nunca escreve código de implementação diretamente. |
+| **Maestro** | [`agents/maestro.md`](../agents/maestro.md) | Chat principal: conduz PRD, DESIGN, FRD, Spec, Tasks, execução inicial e Verifier até entregar a feature para UAT. | Nunca atropela o Orquestrador/Operários durante a homologação ativa. |
+| **Triagem** | [`agents/triagem.md`](../agents/triagem.md) | Receber relatos de teste do usuário em menos de 3s e cadastrar como `🔴 reprovada` em `.specs/qa-uats.md`. | Nunca toca no código nem em outros arquivos `.specs/**`. |
+| **Orquestrador** | [`agents/orquestrador.md`](../agents/orquestrador.md) | Coordenar o pool de operários, despachar tasks atômicas e ser o **único escriba oficial** dos documentos vivos k-sdd durante a homologação (`feedback.md`, `spec.md`, `frd.md`, etc.). | Nunca escreve código de implementação diretamente. |
 | **Operário** | [`agents/operario.md`](../agents/operario.md) | Foco cirúrgico no arquivo dominante da sua UAT, rodar gates de build, validar visualmente no navegador e reportar `🟢 corrigida`. | Nunca edita arquivos de `.specs/**` (exceto a sua linha no painel). |
 
 ---

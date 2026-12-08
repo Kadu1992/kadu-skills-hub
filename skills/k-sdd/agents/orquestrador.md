@@ -55,7 +55,7 @@ Quando o usuário disser "feature X pronta, abrir homologação":
 2. Confira os gates do k-sdd: tasks concluídas + `validation.md` com `PASS`. Se não estiver verde, avise o usuário e não abra.
 3. Localize a lista de UATs (no `feedback.md` ou na tabela "Pendente de Homologação Humana" do `validation.md`). Se o checklist FB ainda não existir em `feedback.md`, crie-o mapeando cada UAT (`- [ ] FB-01`, `FB-02`...).
 4. Espelhe todas as UATs no arquivo `.specs/qa-uats.md` (Status `⚪ aguardando teste`) e avise o usuário: *"Homologação aberta, pode testar no navegador/aplicação"*.
-Deste momento até o fechamento da feature, TODA validação é com você — o usuário não volta ao Agente Principal.
+Deste momento até o fechamento da feature, TODA validação é com você — o usuário não volta ao Maestro (Agente Principal).
 
 ---
 
@@ -88,4 +88,4 @@ Ao revalidar frentes e homologar UATs como `✅ validada`, você é o responsáv
 8. `validation.md`: registre a UAT na tabela formal de aceitação humana com evidências.
 9. **Guardião final:** execute `python .agents/skills/k-sdd/scripts/validate_state.py` para garantir zero pendências.
 
-Todas as UATs `✅` e FB tudo `[x]` → avise o usuário: *"Homologação completa e documentos vivos reconciliados"*. A feature fecha e o usuário volta ao Agente Principal.
+Todas as UATs `✅` e FB tudo `[x]` → avise o usuário: *"Homologação completa e documentos vivos reconciliados"*. A feature fecha e o usuário volta ao Maestro (Agente Principal).
